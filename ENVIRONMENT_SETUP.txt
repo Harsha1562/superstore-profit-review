@@ -1,0 +1,44 @@
+SUPERSTORE PROFIT REVIEW — ENVIRONMENT SETUP
+
+1. Install Python 3 and confirm:
+   python --version
+   python -m pip --version
+
+2. From this project directory create and activate an isolated environment:
+   python -m venv .venv
+
+   Windows Command Prompt:
+   .venv\Scripts\activate
+
+   Windows PowerShell:
+   .venv\Scripts\Activate.ps1
+
+   macOS/Linux:
+   source .venv/bin/activate
+
+3. Install the project dependencies:
+   python -m pip install --upgrade pip
+   python -m pip install -r requirements.txt
+
+   requirements.txt specifies:
+   pandas>=2.2,<3
+   matplotlib>=3.8,<4
+   jupyterlab>=4.0,<5
+
+4. Launch the completed notebook:
+   jupyter lab assignment.ipynb
+
+5. Run every cell from top to bottom. The notebook reads data/superstore.csv,
+   creates the six PNG charts in figures/, and writes memo.md.
+
+6. Verify package versions when documenting a tested environment:
+   python -m pip show pandas matplotlib jupyterlab
+   python -m pip freeze > environment_freeze.txt
+
+The requirements ranges allow compatible versions to be selected; they do not
+lock the exact versions from another computer. The notebook was executed in
+the preparation environment, but management should still run it in its own
+fresh virtual environment and verify all outputs.
+
+Do not share .venv. Share the source data, notebook, requirements, memo, and
+figures. The dataset is preserved unchanged.
